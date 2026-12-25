@@ -1,0 +1,12 @@
+groups:
+  - name: rooms
+    rules:
+      - alert: ServerRoomTooWarm
+        expr: room_temperature_celsius{sensor="server-room"} > 27
+        for: 1m
+      - alert: SensorOffline
+        expr: sensor_online == 0
+        for: 30s
+      - alert: ExporterDown
+        expr: up{job="sensors"} == 0
+        for: 30s
