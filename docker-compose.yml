@@ -1,6 +1,6 @@
 services:
   mosquitto:   # passes the messages on
-    image: eclipse-mosquitto:2.1.4
+    image: eclipse-mosquitto:2.1.4-alpine
     volumes:
       - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
